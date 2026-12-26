@@ -2,7 +2,9 @@
 
 > **The future of computing is parallel.**
 
-A production-ready Next.js site for the University of Houston Parallel Computing Society, styled as a futuristic GPU command center: ultra-dark green/black palette, glassmorphism HUD panels, a real-time Three.js GPU compute scene, terminal boot sequence, scanlines, and monospace system labels.
+A production-ready Next.js site for the University of Houston Parallel Computing Society, styled as a futuristic GPU command center: ultra-dark green/black palette, glassmorphism HUD panels, a real-time Three.js GPU compute scene, scanlines, and monospace system labels.
+
+The homepage has its own art direction, an atmospheric editorial take on the same club: graded cloud photography, condensed poster type, and the RTX 4090 taken apart in 3D. See [Homepage](#homepage).
 
 ## Stack
 
@@ -79,11 +81,19 @@ This is a living checklist, not just a one-time setup — read it before merging
 | `data/sponsorship.ts` | Sponsor stats, tiers, and giving steps |
 | `data/cudaSnippets.ts` | Code lines/tokens shown in the landing page's scrolling code tickers |
 
-Colors and fonts are defined once in `tailwind.config.ts` (`obsidian`, `gpu`, `mint`, `holo`, `uhred`, …). The UH red is intentionally used only as a ≤5% micro-accent (footer mark, error states).
+Colors are named in `tailwind.config.ts` (`obsidian`, `gpu`, `mint`, `holo`, `uhred`, …) and their values live in `:root` in `app/globals.css`. The UH red is intentionally used only as a ≤5% micro-accent (footer mark, error states).
 
 ### Sponsorship packet PDF
 
 The "Request Sponsorship Packet" button at the top of `/sponsor` links to `public/sponsorship/PCS-Sponsorship_Packet.pdf`. To replace it with an updated packet, drop the new file in `public/sponsorship/` and update `SPONSORSHIP_PACKET_URL` in `data/sponsorship.ts` to match its filename (only needed if the filename itself changes — overwriting the same filename needs no code change).
+
+## Homepage
+
+- **Palette:** `html:has(.atmosphere)` in `app/globals.css` swaps the color variables while the homepage is mounted, so the shared navbar, footer and chat follow it and other pages stay green.
+- **GPU choreography:** `DESKTOP` and `MOBILE` in `components/GpuModel.tsx` hold one pose per section, matched to the elements marked `data-stage` (`lib/home-stage.tsx`). Add a pose when you add a section.
+- **Exploded view:** `PARTS` in the same file sets how far each named part of the GLB travels. A replacement model needs the same node names, or a new `PARTS` table.
+- **Part labels:** `CALLOUTS` in `components/ScrollGpuScene.tsx`.
+- **Sky photographs:** `public/atmosphere/`, with sources and licenses in `CREDITS.md`.
 
 ## Membership sign-ups
 
@@ -91,8 +101,7 @@ Every "Become a Member" button opens the Google Form set as `MEMBERSHIP_FORM_URL
 
 ## Motion & accessibility
 
-- `prefers-reduced-motion` is respected everywhere: the boot sequence is skipped, the 3D scene renders a static frame, CSS/Framer animations collapse to simple fades.
-- The boot sequence runs on every page load/refresh and can be skipped with any key/click.
+- `prefers-reduced-motion` is respected everywhere: the 3D scene renders a static frame, CSS/Framer animations collapse to simple fades.
 - Keyboard focus is visible site-wide; the mobile menu is a proper dialog that traps focus and closes on Escape.
 - 3D particle counts and device pixel ratio scale down automatically on mobile.
 

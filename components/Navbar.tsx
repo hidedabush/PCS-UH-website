@@ -10,7 +10,14 @@ import ButtonLink from "@/components/ButtonLink";
 import { useModal } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
-export default function Navbar() {
+type NavbarProps = {
+  /** "editorial" is the homepage's quieter treatment: no bar until the page
+   *  scrolls, plain links, no boxes. Behavior is identical. */
+  variant?: "default" | "editorial";
+};
+
+export default function Navbar({ variant = "default" }: NavbarProps) {
+  const editorial = variant === "editorial";
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // Remembers which page the menu was opened on, so any navigation —
@@ -42,26 +49,48 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b border-line backdrop-blur-md transition-colors duration-300",
-          scrolled ? "bg-obsidian/85" : "bg-obsidian/45"
+          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+          editorial
+            ? cn(
+                "before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-28 before:bg-obsidian/80 before:backdrop-blur-md before:transition-opacity before:duration-300 before:[mask-image:linear-gradient(#000_45%,transparent)]",
+                scrolled ? "before:opacity-100" : "before:opacity-0"
+              )
+            : cn(
+                "border-b border-line backdrop-blur-md",
+                scrolled ? "bg-obsidian/85" : "bg-obsidian/45"
+              )
         )}
       >
         <nav
-          className="mx-auto flex h-16 max-w-site items-center justify-between px-4 sm:px-6 lg:px-10"
+          className={cn(
+            "mx-auto flex h-16 items-center justify-between",
+            editorial ? "px-5 md:px-8 lg:px-10" : "max-w-site px-4 sm:px-6 lg:px-10"
+          )}
           aria-label="Primary"
         >
           {/* Left: identity */}
           <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-8 w-8 place-items-center rounded-md border border-lineActive bg-panel text-gpu shadow-glow">
-              <Cpu className="h-4 w-4" aria-hidden />
-            </span>
-            <span className="font-display text-sm font-bold tracking-[0.14em] text-textPrimary">
-              UH PCS
-            </span>
-            <span className="hidden items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-gpu sm:flex">
-              <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-gpu" />
-              [SYSTEM.ONLINE]
-            </span>
+            {editorial ? (
+              <>
+                <span className="poster text-[1.6rem] text-textPrimary">UH PCS</span>
+                <span className="hidden text-[13px] text-textSecondary sm:block">
+                  [SYSTEM.ONLINE]
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="grid h-8 w-8 place-items-center rounded-md border border-lineActive bg-panel text-gpu shadow-glow">
+                  <Cpu className="h-4 w-4" aria-hidden />
+                </span>
+                <span className="font-display text-sm font-bold tracking-[0.14em] text-textPrimary">
+                  UH PCS
+                </span>
+                <span className="hidden items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-gpu sm:flex">
+                  <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-gpu" />
+                  [SYSTEM.ONLINE]
+                </span>
+              </>
+            )}
           </Link>
 
           {/* Center: links */}
@@ -75,7 +104,10 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative rounded-sm px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors",
+                      "relative px-3 py-2 transition-colors",
+                      editorial
+                        ? "text-sm"
+                        : "rounded-sm font-mono text-[11px] uppercase tracking-[0.16em]",
                       isActive
                         ? "text-mint"
                         : "text-textSecondary hover:text-textPrimary"
@@ -85,7 +117,12 @@ export default function Navbar() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        className="absolute inset-x-2 -bottom-[1px] h-px bg-gpu shadow-glowStrong"
+                        className={cn(
+                          "absolute h-px",
+                          editorial
+                            ? "inset-x-3 bottom-1 bg-textPrimary"
+                            : "inset-x-2 -bottom-[1px] bg-gpu shadow-glowStrong"
+                        )}
                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                       />
                     )}
@@ -102,22 +139,41 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="UH PCS on GitHub"
-              className="hidden h-9 w-9 items-center justify-center rounded-md border border-line text-textSecondary transition-colors hover:border-lineActive hover:text-mint sm:flex"
+              className={cn(
+                "hidden items-center justify-center text-textSecondary transition-colors hover:text-mint sm:flex",
+                editorial
+                  ? "h-11 w-11"
+                  : "h-9 w-9 rounded-md border border-line hover:border-lineActive"
+              )}
             >
               <Github className="h-4 w-4" aria-hidden />
             </a>
-            <ButtonLink
-              href={MEMBERSHIP_FORM_URL}
-              variant="subtle"
-              size="sm"
-              className="hidden sm:inline-flex"
-            >
-              Become a Member
-            </ButtonLink>
+            {editorial ? (
+              <a
+                href={MEMBERSHIP_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link hidden min-h-11 items-center text-sm text-textPrimary sm:inline-flex"
+              >
+                Become a Member
+              </a>
+            ) : (
+              <ButtonLink
+                href={MEMBERSHIP_FORM_URL}
+                variant="subtle"
+                size="sm"
+                className="hidden sm:inline-flex"
+              >
+                Become a Member
+              </ButtonLink>
+            )}
             <button
               type="button"
               onClick={() => setMenuPath(pathname)}
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-textPrimary lg:hidden"
+              className={cn(
+                "flex items-center justify-center text-textPrimary lg:hidden",
+                editorial ? "-mr-3 h-11 w-11" : "h-9 w-9 rounded-md border border-line"
+              )}
               aria-label="Open navigation menu"
               aria-expanded={open}
             >
@@ -142,13 +198,19 @@ export default function Navbar() {
             aria-label="Navigation menu"
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-4 sm:px-6">
-              <span className="font-mono text-[11px] tracking-[0.24em] text-gpu">
+              <span className={cn(
+                  "font-mono text-gpu",
+                  editorial ? "text-[13px]" : "text-[11px] tracking-[0.24em]"
+                )}>
                 » RUN: NAVIGATE --TARGET
               </span>
               <button
                 type="button"
                 onClick={closeMenu}
-                className="flex h-9 w-9 items-center justify-center rounded-md border border-line text-textPrimary"
+                className={cn(
+                  "flex items-center justify-center text-textPrimary",
+                  editorial ? "-mr-3 h-11 w-11" : "h-9 w-9 rounded-md border border-line"
+                )}
                 aria-label="Close navigation menu"
               >
                 <X className="h-4 w-4" aria-hidden />
@@ -172,7 +234,14 @@ export default function Navbar() {
                         <span className="font-mono text-xs text-textMuted">
                           {link.cmd}
                         </span>
-                        <span className="font-display text-2xl font-bold uppercase tracking-tight text-textPrimary group-hover:text-mint">
+                        <span
+                          className={cn(
+                            "text-textPrimary group-hover:text-mint",
+                            editorial
+                              ? "poster text-5xl"
+                              : "font-display text-2xl font-bold uppercase tracking-tight"
+                          )}
+                        >
                           {link.label}
                         </span>
                       </span>
@@ -190,7 +259,11 @@ export default function Navbar() {
                 href={MEMBERSHIP_FORM_URL}
                 variant="subtle"
                 onClick={closeMenu}
-                className="w-full"
+                className={cn(
+                  "w-full",
+                  editorial &&
+                    "rounded-none border-0 bg-textPrimary font-sans text-[15px] font-semibold normal-case tracking-normal text-obsidian hover:bg-textSecondary hover:shadow-none"
+                )}
               >
                 Become a Member
               </ButtonLink>
