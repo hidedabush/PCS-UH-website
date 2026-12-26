@@ -1,93 +1,68 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Layers, Boxes, Network } from "lucide-react";
-import AnimatedGrid from "@/components/AnimatedGrid";
-import CodeTickerVertical from "@/components/CodeTickerVertical";
-import DecodeText from "@/components/DecodeText";
-import TerminalCard from "@/components/TerminalCard";
-import SectionLabel from "@/components/SectionLabel";
-import Reveal from "@/components/Reveal";
+import Statement from "@/components/Statement";
+import { cn } from "@/lib/utils";
 
 const pillars = [
   {
-    node: "01_LEARN",
-    icon: Layers,
+    index: "01",
+    name: "Learn",
     description:
       "Hands-on workshops in CUDA, GPU architecture, and systems thinking.",
+    offset: "",
   },
   {
-    node: "02_BUILD",
-    icon: Boxes,
+    index: "02",
+    name: "Build",
     description:
       "Real projects that turn concepts into portfolio-ready technical work.",
+    offset: "lg:ml-[8vw]",
   },
   {
-    node: "03_CONNECT",
-    icon: Network,
+    index: "03",
+    name: "Connect",
     description:
       "Industry talks, recruiter access, alumni support, and mentorship.",
+    offset: "lg:ml-[16vw]",
   },
 ];
 
+/** Copy keeps to the right; the assembled card holds the left. The three
+ *  pillars step down and across as the card slowly turns beside them. */
 export default function Mission() {
   return (
     <section
       id="mission"
-      className="relative flex min-h-screen min-h-dvh flex-col justify-center py-24"
+      data-stage
+      className="relative px-5 pb-[14svh] pt-[56svh] md:px-8 md:pt-[20svh] lg:px-10"
       aria-label="Mission"
     >
-      <AnimatedGrid depthShift />
-      <CodeTickerVertical className="right-0" />
-      <CodeTickerVertical className="left-[3%]" reverse />
-      <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-10">
-        {/* right column only — the left half stays clear of copy so the GPU
-            (drifted/zoomed for this scroll stop) is never covered */}
-        <div className="lg:grid lg:grid-cols-12">
-          <div className="lg:col-span-5 lg:col-start-8">
-            <Reveal>
-              <SectionLabel
-                code="SEC.01 // MISSION"
-                title={<DecodeText text="Our Mission" />}
-                subtitle="UH PCS closes the gap between traditional CS/ECE education and the real-world demand for GPU computing, parallel systems, and performance-focused engineering."
-                className="mb-0 md:mb-0"
-              />
-            </Reveal>
-
-            <ul className="mt-12 space-y-8">
-              {pillars.map((pillar, i) => (
-                <motion.li
-                  key={pillar.node}
-                  initial={{ opacity: 0, y: 46, scale: 0.94, filter: "blur(10px)" }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{
-                    duration: 0.75,
-                    delay: 0.1 + i * 0.15,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                >
-                  <TerminalCard label={`pcs://mission/${pillar.node.toLowerCase()}`}>
-                    <div className="flex items-start gap-4 p-6">
-                      <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-md border border-line bg-graphite text-gpu">
-                        <pillar.icon className="h-5 w-5" aria-hidden />
-                      </span>
-                      <div>
-                        <p className="font-mono text-[11px] tracking-[0.22em] text-gpu">
-                          {pillar.node}
-                        </p>
-                        <p className="mt-2 text-sm leading-relaxed text-textSecondary">
-                          {pillar.description}
-                        </p>
-                      </div>
-                    </div>
-                  </TerminalCard>
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <div className="md:ml-[46%]">
+        <p className="mb-5 text-[13px] text-textSecondary">SEC.01 // MISSION</p>
+        <Statement
+          lines={["Our", "Mission"]}
+          className="text-[25vw] md:text-[min(13vw,26svh)]"
+        />
+        <p className="mt-8 max-w-[26em] font-serif text-[1.65rem] leading-[1.22] text-textPrimary md:text-[2.1rem]">
+          UH PCS closes the gap between traditional CS/ECE education and the
+          real-world demand for GPU computing, parallel systems, and
+          performance-focused engineering.
+        </p>
       </div>
+
+      <ol className="mt-[18svh] space-y-[9svh] md:ml-[46%] lg:mt-[30svh]">
+        {pillars.map((pillar) => (
+          <li key={pillar.name} className={cn("max-w-[30rem]", pillar.offset)}>
+            <p className="text-[13px] text-textSecondary">
+              pcs://mission/{pillar.index}_{pillar.name.toLowerCase()}
+            </p>
+            <h3 className="poster mt-2 text-[19vw] text-textPrimary md:text-[min(8vw,16svh)]">
+              {pillar.name}
+            </h3>
+            <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-textSecondary">
+              {pillar.description}
+            </p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

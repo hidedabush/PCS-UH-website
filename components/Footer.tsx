@@ -30,7 +30,128 @@ const socials = [
   { label: "Instagram", href: INSTAGRAM_URL, icon: Instagram },
 ].flatMap(({ href, ...social }) => (href ? [{ ...social, href }] : []));
 
-export default function Footer() {
+/** The homepage's footer: the same content as the default one, set as type
+ *  on the darkest part of the sky. */
+function EditorialFooter() {
+  return (
+    <footer
+      data-stage
+      className="relative bg-obsidian px-5 pb-8 pt-20 text-[15px] text-textSecondary md:px-8 md:pt-28 lg:px-10"
+      aria-label="Footer"
+    >
+      <div className="grid gap-14 md:grid-cols-[1.7fr_1fr_1fr] md:gap-10">
+        <div>
+          <p className="poster text-6xl text-textPrimary md:text-8xl">UH PCS</p>
+          <p className="mt-4 text-[13px]">University of Houston Parallel Computing Society</p>
+          <p className="mt-6 max-w-[24em] font-serif text-[1.5rem] leading-[1.25] text-textPrimary">
+            A student organization teaching the compute stack behind modern AI,
+            graphics, and scientific computing — one kernel at a time.
+          </p>
+          <a
+            href={contactMailto()}
+            className="editorial-link mt-4 inline-flex min-h-11 items-center text-textPrimary"
+          >
+            {CONTACT_EMAIL}
+          </a>
+        </div>
+
+        <nav aria-label="Footer" className="md:pt-3">
+          <p className="text-[13px]">/NAVIGATE</p>
+          <ul className="mt-3">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-9 items-center text-textPrimary transition-colors hover:text-gpu"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:pt-3">
+          <p className="text-[13px]">/UPLINK</p>
+          <ul className="mt-3">
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-2.5 text-textPrimary transition-colors hover:text-gpu"
+                >
+                  <social.icon className="h-4 w-4" aria-hidden />
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p className="mt-20 text-[13px] text-textPrimary">[SYSTEM.ONLINE]</p>
+      <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-2 text-[13px]">
+        {systemStats.map((stat) => (
+          <div key={stat.label} className="flex gap-2">
+            <dt>{stat.label}</dt>
+            <dd className="text-textPrimary">{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="mt-6 flex flex-wrap justify-between gap-x-10 gap-y-2 pr-20 text-[13px]">
+        <p>
+          © {new Date().getFullYear()} UH Parallel Computing Society{" "}
+          <span className="mx-1 text-uhred" aria-hidden>
+            ■
+          </span>{" "}
+          University of Houston
+        </p>
+        <p>EXIT_CODE: 0 · PROCESS COMPLETE</p>
+      </div>
+      {/* Attribution required by the model's CC BY-NC 4.0 license. */}
+      <p className="mt-4 pr-20 text-[13px] leading-relaxed">
+        3D model:{" "}
+        <a
+          href="https://sketchfab.com/3d-models/geforce-rtx-4090-founders-edition-d417c0b4c3bd475eb9669afcd14a2601"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-textPrimary underline underline-offset-4 hover:text-gpu"
+        >
+          GeForce RTX 4090 Founders Edition
+        </a>{" "}
+        by{" "}
+        <a
+          href="https://sketchfab.com/exela"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-textPrimary underline underline-offset-4 hover:text-gpu"
+        >
+          exéla
+        </a>
+        , modified, licensed under{" "}
+        <a
+          href="https://creativecommons.org/licenses/by-nc/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-textPrimary underline underline-offset-4 hover:text-gpu"
+        >
+          CC BY-NC 4.0
+        </a>
+        .
+      </p>
+    </footer>
+  );
+}
+
+export default function Footer({
+  variant = "default",
+}: {
+  variant?: "default" | "editorial";
+}) {
+  if (variant === "editorial") return <EditorialFooter />;
+
   return (
     <footer className="relative border-t border-line bg-obsidian" aria-label="Footer">
       {/* system status bar */}

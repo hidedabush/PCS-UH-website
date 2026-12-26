@@ -8,36 +8,42 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // Colors resolve to CSS variables (see :root in app/globals.css) so the
+      // homepage can swap the palette for shared chrome without forking it.
       colors: {
-        obsidian: "#030604",
-        graphite: "#07110C",
-        panel: "rgba(8, 20, 14, 0.72)",
-        panelHigh: "rgba(13, 32, 22, 0.68)",
-        gpu: "#10B981",
-        matrix: "#22C55E",
-        mint: "#6EE7B7",
-        cyanStream: "#06B6D4",
-        holo: "#14F1D9",
-        uhred: "#C8102E",
-        textPrimary: "#E7FFF2",
-        textSecondary: "#A7CDB8",
-        textMuted: "#6B8F7A",
-        line: "rgba(110, 231, 183, 0.16)",
-        lineActive: "rgba(16, 185, 129, 0.55)",
+        obsidian: "rgb(var(--c-obsidian) / <alpha-value>)",
+        graphite: "rgb(var(--c-graphite) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / 0.72)",
+        panelHigh: "rgb(var(--c-panel-high) / 0.68)",
+        gpu: "rgb(var(--c-gpu) / <alpha-value>)",
+        matrix: "rgb(var(--c-matrix) / <alpha-value>)",
+        mint: "rgb(var(--c-mint) / <alpha-value>)",
+        cyanStream: "rgb(var(--c-cyan) / <alpha-value>)",
+        holo: "rgb(var(--c-holo) / <alpha-value>)",
+        uhred: "rgb(var(--c-uhred) / <alpha-value>)",
+        textPrimary: "rgb(var(--c-text) / <alpha-value>)",
+        textSecondary: "rgb(var(--c-text-2) / <alpha-value>)",
+        textMuted: "rgb(var(--c-text-3) / <alpha-value>)",
+        line: "rgb(var(--c-mint) / 0.16)",
+        lineActive: "rgb(var(--c-gpu) / 0.55)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],
         display: ["var(--font-display)", "sans-serif"],
         hero: ["var(--font-hero)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
+        // homepage only
+        poster: ["var(--font-poster)", "var(--font-sans)", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        code: ["var(--font-code)", "monospace"],
       },
       maxWidth: {
         site: "1440px",
       },
       boxShadow: {
-        glow: "0 0 24px rgba(16, 185, 129, 0.22), 0 0 64px rgba(16, 185, 129, 0.08)",
+        glow: "0 0 24px rgb(var(--c-gpu) / 0.22), 0 0 64px rgb(var(--c-gpu) / 0.08)",
         glowStrong:
-          "0 0 32px rgba(16, 185, 129, 0.38), 0 0 96px rgba(20, 241, 217, 0.12)",
+          "0 0 32px rgb(var(--c-gpu) / 0.38), 0 0 96px rgb(var(--c-holo) / 0.12)",
         insetLine: "inset 0 1px 0 rgba(110, 231, 183, 0.12)",
       },
       backgroundImage: {

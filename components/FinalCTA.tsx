@@ -1,99 +1,56 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, MessagesSquare, Mail } from "lucide-react";
-import AnimatedGrid from "@/components/AnimatedGrid";
-import ButtonLink from "@/components/ButtonLink";
-import CodeTickerVertical from "@/components/CodeTickerVertical";
-import DecodeText from "@/components/DecodeText";
-import TerminalCard from "@/components/TerminalCard";
-import Reveal from "@/components/Reveal";
+import Statement from "@/components/Statement";
 import { DISCORD_URL, MEMBERSHIP_FORM_URL } from "@/data/nav";
 
-const buttonPop = {
-  hidden: { opacity: 0, y: 24, scale: 0.85 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring" as const, stiffness: 260, damping: 18, delay: 0.3 + i * 0.09 },
-  }),
-};
-
-function Pop({ index, children }: { index: number; children: React.ReactNode }) {
-  return (
-    <motion.div
-      custom={index}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-40px" }}
-      variants={buttonPop}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
+/** The closing frame: the card back in one piece above the clouds, and the
+ *  invitation set as large as the page allows. */
 export default function FinalCTA() {
   return (
     <section
       id="join"
-      className="relative flex min-h-screen min-h-dvh flex-col justify-center border-t border-line py-20"
+      data-stage
+      className="relative flex min-h-svh flex-col justify-end px-5 pb-[9svh] pt-[50svh] md:px-8 lg:px-10"
       aria-label="Join UH PCS"
     >
-      <AnimatedGrid depthShift />
-      <CodeTickerVertical className="left-0" reverse />
-      <CodeTickerVertical className="right-[6%]" />
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-10">
-        <Reveal>
-          <TerminalCard
-            label="pcs://join/access_control"
-            contentClassName="p-8 text-center sm:p-12 md:p-16"
-            corners
-            beam
+      <p className="mb-5 flex flex-wrap gap-x-6 text-[13px] text-textSecondary">
+        <span>SEC.04 // ACCESS_CONTROL</span>
+        <span>pcs://join/access_control</span>
+      </p>
+      <Statement
+        lines={["Start before", "you feel ready."]}
+        className="text-[17.4vw] md:text-[min(13.4vw,27svh)]"
+      />
+      <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <p className="max-w-[27em] font-serif text-[1.5rem] leading-[1.25] text-textPrimary md:text-[1.75rem]">
+          You do not need CUDA experience to join. PCS is built for students who
+          are curious, ambitious, and ready to learn by building.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 md:pr-20">
+          <a
+            href={MEMBERSHIP_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-button"
           >
-            <p className="mb-6 font-mono text-[11px] tracking-[0.3em] text-gpu">
-              {"SEC.04 // ACCESS_CONTROL"}
-            </p>
-            <h2 className="mx-auto max-w-2xl font-display text-4xl font-bold uppercase leading-tight tracking-tight text-textPrimary sm:text-5xl md:text-6xl">
-              <DecodeText text="Start before" /> <span className="text-gpu"><DecodeText text="you feel ready." delay={0.3} /></span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-textSecondary">
-              You do not need CUDA experience to join. PCS is built for
-              students who are curious, ambitious, and ready to learn by
-              building.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Pop index={0}>
-                <ButtonLink href={MEMBERSHIP_FORM_URL} size="lg">
-                  Become a Member
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover/button:translate-x-0.5"
-                    aria-hidden
-                  />
-                </ButtonLink>
-              </Pop>
-              {DISCORD_URL ? (
-                <Pop index={1}>
-                  <ButtonLink href={DISCORD_URL} variant="secondary" size="lg">
-                    <MessagesSquare className="h-4 w-4" aria-hidden />
-                    Join Discord
-                  </ButtonLink>
-                </Pop>
-              ) : null}
-              <Pop index={2}>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-textSecondary transition-colors hover:text-holo"
-                >
-                  <Mail className="h-4 w-4" aria-hidden />
-                  Contact Officers
-                </Link>
-              </Pop>
-            </div>
-          </TerminalCard>
-        </Reveal>
+            Become a Member
+          </a>
+          {DISCORD_URL ? (
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="editorial-link inline-flex min-h-11 items-center text-[15px] text-textPrimary"
+            >
+              Join Discord
+            </a>
+          ) : null}
+          <Link
+            href="/contact"
+            className="editorial-link inline-flex min-h-11 items-center text-[15px] text-textPrimary"
+          >
+            Contact Officers
+          </Link>
+        </div>
       </div>
     </section>
   );

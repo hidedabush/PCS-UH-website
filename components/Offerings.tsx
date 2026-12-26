@@ -1,68 +1,55 @@
-"use client";
-
-import {
-  Cpu,
-  CircuitBoard,
-  Boxes,
-  Network,
-  type LucideIcon,
-} from "lucide-react";
-import AnimatedGrid from "@/components/AnimatedGrid";
-import CodeTickerVertical from "@/components/CodeTickerVertical";
-import DecodeText from "@/components/DecodeText";
-import OfferNode from "@/components/OfferNode";
-import SectionLabel from "@/components/SectionLabel";
-import Reveal from "@/components/Reveal";
+import Statement from "@/components/Statement";
 import { offerings } from "@/data/offerings";
 
-const icons: Record<string, LucideIcon> = {
-  cpu: Cpu,
-  circuit: CircuitBoard,
-  boxes: Boxes,
-  network: Network,
-};
+const readable = (code: string) => code.replaceAll("_", " ").toLowerCase();
 
+/** An index of what the club runs. The card sits to the right and comes apart
+ *  layer by layer as the four entries scroll past it. */
 export default function Offerings() {
   return (
     <section
       id="offer"
-      className="relative flex min-h-screen min-h-dvh flex-col justify-center border-t border-line py-24"
+      data-stage
+      className="relative px-5 pb-[16svh] pt-[56svh] md:px-8 md:pt-[18svh] lg:px-10"
       aria-label="What we offer"
     >
-      <AnimatedGrid depthShift />
-      <CodeTickerVertical className="left-0" reverse />
-      <CodeTickerVertical className="right-[3%]" />
-      <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-10">
-        {/* left column this time — alternates with Mission's right column so
-            the GPU's open side changes with it as you scroll */}
-        <div className="lg:grid lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <SectionLabel
-                code="SEC.02 // ACTIVE_PROTOCOLS"
-                title={<DecodeText text="What We Offer" />}
-                subtitle="From first CUDA kernel to portfolio-ready systems."
-                className="mb-0 md:mb-0"
-              />
-            </Reveal>
+      <p className="mb-5 text-[13px] text-textSecondary">SEC.02 // ACTIVE_PROTOCOLS</p>
+      <Statement
+        lines={["What", "We Offer"]}
+        className="text-[22vw] md:text-[min(12vw,24svh)]"
+      />
+      <p className="mt-6 max-w-[22em] font-serif text-[1.65rem] leading-[1.22] text-textPrimary md:text-[2.1rem]">
+        From first CUDA kernel to portfolio-ready systems.
+      </p>
 
-            <ul className="mt-12 grid gap-8 sm:grid-cols-2">
-              {offerings.map((offering, i) => (
-                <OfferNode
-                  key={offering.node}
-                  icon={icons[offering.icon] ?? Cpu}
-                  node={offering.node}
-                  title={offering.title}
-                  description={offering.description}
-                  status={offering.status}
-                  chips={offering.chips}
-                  delay={(i % 2) * 0.12 + Math.floor(i / 2) * 0.1}
-                />
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+      <ul className="mt-[14svh] space-y-[11svh] md:w-[58%] md:space-y-[15svh]">
+        {offerings.map((offering) => (
+          <li
+            key={offering.node}
+            className="grid gap-x-8 gap-y-3 lg:grid-cols-[10.5rem_1fr]"
+          >
+            <div className="text-[13px] leading-relaxed text-textSecondary lg:pt-1.5">
+              <p>{offering.node}</p>
+              <p className="text-textPrimary">Status: {offering.status.toLowerCase()}</p>
+            </div>
+            <div>
+              <h3 className="poster text-[12.5vw] !leading-[0.92] text-textPrimary md:text-[min(5vw,4.9rem)]">
+                {offering.title}
+              </h3>
+              <p className="mt-4 max-w-[40ch] text-[17px] leading-relaxed text-textSecondary">
+                {offering.description}
+              </p>
+              <p className="mt-3 flex flex-wrap gap-x-5 text-[13px] text-textSecondary">
+                {offering.chips.map((chip) => (
+                  <span key={chip} className="first-letter:uppercase">
+                    {readable(chip)}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

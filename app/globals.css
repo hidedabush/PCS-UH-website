@@ -3,6 +3,21 @@
 @tailwind utilities;
 
 :root {
+  /* Palette channels behind the Tailwind color tokens. */
+  --c-obsidian: 3 6 4;
+  --c-graphite: 7 17 12;
+  --c-panel: 8 20 14;
+  --c-panel-high: 13 32 22;
+  --c-gpu: 16 185 129;
+  --c-matrix: 34 197 94;
+  --c-mint: 110 231 183;
+  --c-cyan: 6 182 212;
+  --c-holo: 20 241 217;
+  --c-uhred: 200 16 46;
+  --c-text: 231 255 242;
+  --c-text-2: 167 205 184;
+  --c-text-3: 107 143 122;
+
   --gpu: #10b981;
   --matrix: #22c55e;
   --mint: #6ee7b7;
@@ -246,5 +261,142 @@ select {
   .beam,
   .scan-bar {
     display: none !important;
+  }
+}
+
+/* ================================================================== */
+/* HOMEPAGE — atmospheric palette                                      */
+/* Active only while the homepage root (.atmosphere) is mounted, so the */
+/* shared chrome outside it (body, Ask PCS) follows along and every     */
+/* other page keeps the green system above.                             */
+/* ================================================================== */
+html:has(.atmosphere) {
+  --c-obsidian: 16 32 41;
+  --c-graphite: 23 43 54;
+  --c-panel: 38 60 73;
+  --c-panel-high: 52 76 90;
+  --c-gpu: 169 191 201;
+  --c-matrix: 169 191 201;
+  --c-mint: 232 236 238;
+  --c-cyan: 141 170 184;
+  --c-holo: 232 236 238;
+  --c-text: 232 236 238;
+  --c-text-2: 191 204 211;
+  --c-text-3: 159 178 187;
+  --mint: #e8ecee;
+  --font-code: var(--font-mono);
+}
+html:has(.atmosphere) body {
+  --font-mono: var(--font-sans);
+  --font-display: var(--font-sans);
+  background: #102029;
+}
+/* The chat panel's terminal black, brought into the same sky. */
+html:has(.atmosphere) .bg-black {
+  background-color: #0c1a22;
+}
+html:has(.atmosphere) ::selection {
+  background: #e8ecee;
+  color: #102029;
+}
+html:has(.atmosphere) ::-webkit-scrollbar-track {
+  background: #102029;
+}
+html:has(.atmosphere) ::-webkit-scrollbar-thumb {
+  background: #344c5a;
+  border-color: #102029;
+}
+
+/* Condensed poster setting: Archivo at the narrow end of its width axis. */
+.poster {
+  font-family: var(--font-poster), var(--font-sans), sans-serif;
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+.atmosphere-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+}
+
+/* The sky moves at the speed clouds appear to: barely. */
+@keyframes skyDrift {
+  from {
+    transform: scale(1.08) translate3d(-1.6%, 0.8%, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(1.6%, -0.8%, 0);
+  }
+}
+.sky-drift {
+  transform: scale(1.08);
+  animation: skyDrift 70s ease-in-out infinite alternate;
+}
+
+/* Homepage actions: one solid block, everything else an underlined line. */
+.editorial-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 1.6rem;
+  background: #e8ecee;
+  color: #102029;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.25s ease;
+}
+.editorial-button:hover {
+  background: #a9bfc9;
+}
+.editorial-link {
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 100% 1px
+    no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-link:hover {
+  background-size: 0% 1px;
+  background-position: 100% calc(50% + 0.75em);
+}
+
+/* Exploded-view control */
+.separation {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: ew-resize;
+}
+.separation::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgb(232 236 238 / 0.55);
+}
+.separation::-moz-range-track {
+  height: 1px;
+  background: rgb(232 236 238 / 0.55);
+}
+.separation::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 26px;
+  margin-top: -13px;
+  background: #e8ecee;
+  border: 0;
+  border-radius: 0;
+}
+.separation::-moz-range-thumb {
+  width: 10px;
+  height: 26px;
+  background: #e8ecee;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-drift {
+    animation: none !important;
   }
 }
